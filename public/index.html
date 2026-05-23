@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Birthday Reminder</title>
+
+<!--  FIX lỗi favicon -->
+<link rel="icon" href="data:,">
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<!-- CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light">
+
+<div class="box">
+
+    <!--  DARK MODE -->
+    <div class="theme-toggle">
+        <button type="button" onclick="toggleTheme()">🌙 / ☀️</button>
+    </div>
+
+    <!-- Header -->
+    <h1> Nhắc nhở sinh nhật</h1>
+    <p class="sub">
+        Quản lý sinh nhật & không bỏ lỡ ngày quan trọng 
+    </p>
+
+    <!-- FORM -->
+    <form id="birthdayForm">
+
+        <input 
+            id="name" 
+            placeholder=" Nhập tên..." 
+            autocomplete="off"
+            required
+        >
+
+        <input 
+            id="dob" 
+            type="date"
+            required
+        >
+
+        <button type="button" id="addBtn">
+             Thêm sinh nhật
+        </button>
+
+    </form>
+
+    <!-- Danh sách -->
+    <div id="list"></div>
+
+</div>
+
+<!-- JS -->
+<script src="main.js"></script>
+
+<script>
+    // ENTER không reload
+    document.getElementById("birthdayForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        document.getElementById("addBtn").click();
+    });
+</script>
+
+</body>
+</html> 
